@@ -1,11 +1,11 @@
 <script lang="ts">
 	import Button from '#lib/Button.svelte';
-	import { authClient } from '#lib/auth.client';
+	import { authClient } from '#lib/auth.client.ts';
 	import { resolve } from '$app/paths';
 
 	async function handleSSO() {
 		await authClient.signIn.social({
-			provider: 'google', 
+			provider: 'google',
 			callbackURL: '/todos'
 		});
 	}
