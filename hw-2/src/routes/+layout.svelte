@@ -2,6 +2,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
 	import type { LayoutProps } from './$types';
+	import Logout from '#lib/Logout.svelte';
 
 	let { data, children }: LayoutProps = $props();
 </script>
@@ -14,16 +15,16 @@
 	<nav>
 		<a href={resolve('/todos')}>Todos</a> |
 		<a href={resolve('/done')}>Completed</a> |
-		<a href={resolve('/account')}>Account</a>
+		<Logout></Logout>
 	</nav>
 {/if}
 <main>
-{@render children()}
+	{@render children()}
 </main>
 
 <style>
-main {
-	display: flex;
-	justify-content: center;
-}
+	main {
+		display: flex;
+		justify-content: center;
+	}
 </style>

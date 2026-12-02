@@ -18,8 +18,11 @@ export const actions = {
 		}
 
 		const data = await request.formData();
-		const description = data.get('description');
-		const category = data.get('category') || 'General';
+		const rawDescription = data.get('description');
+		const description = typeof rawDescription === 'string' ? rawDescription : '';
+
+		const rawCategory = data.get('category');
+		const category = typeof rawCategory === 'string' && rawCategory.trim() ? rawCategory.trim() : 'General';
 
 		try {
 			await database.createItem(locals.user.id, description, category);
