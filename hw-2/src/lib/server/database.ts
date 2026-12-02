@@ -1,10 +1,11 @@
 import { db } from '#lib/mongo.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import { auth } from '#lib/auth.server.ts';
+import { ObjectId } from 'mongodb';
 
 const todos = db.collection('todos');
 
-export async function getSessionUserId(request: Request): Promise<string | null> {
+export async function getUserId(request: Request): Promise<string | null> {
 	const session = await auth.api.getSession({
 		headers: request.headers
 	});
@@ -21,11 +22,35 @@ export async function getItems(userid: string, category: string | null = null) {
 		query.category = category.trim();
 	}
 
-	return await todos
-		.find(query, { projection: { _id: 0 } })
-		.sort({ createdAt: -1 })
-		.toArray();
+	const docs = await todos.find(query).sort({ createdAt: -1 }).toArray();
+	return docs.map(({ _id, ...rest }) => ({
+		...rest,
+		id: _id.toString()
+	}));
 }
+
+export async function getItem(userid: string, itemid: string) {
+	if (!userid) {
+		redirect(303, '/');
+	}
+
+	if (!ObjectId.isValid(itemid)) {
+		return fail(400, { error: 'Invalid item' });
+	}
+	const objId = new ObjectId(itemid);
+
+	const item = await todos.findOne({ _id: objId });
+	if (!item || item.userid !== userid) {
+		return null;
+	}
+
+	const { _id, ...rest } = item;
+	return {
+		...rest,
+		id: _id.toString()
+	};
+}
+
 
 export async function createItem(
 	userid: string,
@@ -48,10 +73,9 @@ export async function createItem(
 	}
 
 	const normalizedCategory =
-		typeof category === 'string' && category.trim() ? category.trim() : 'General';
+	typeof category === 'string' && category.trim() ? category.trim() : 'General';
 
-	const newItem = {
-		id: crypto.randomUUID(),
+	const doc = {
 		userid,
 		description: trimmed,
 		category: normalizedCategory,
@@ -59,8 +83,14 @@ export async function createItem(
 		createdAt: Date.now()
 	};
 
-	await todos.insertOne(newItem);
-	return { item: newItem };
+	const result = await todos.insertOne(doc);
+	return {
+		item: {
+			...doc,
+			_id: result.insertedId,
+			id: result.insertedId.toString()
+		}
+	};
 }
 
 export async function buyItem(userid: string, itemid: string) {
@@ -68,12 +98,12 @@ export async function buyItem(userid: string, itemid: string) {
 		redirect(303, '/');
 	}
 
-	const cleanId = typeof itemid === 'string' ? itemid.trim() : '';
-	if (!cleanId) {
+	if (!ObjectId.isValid(itemid)) {
 		return fail(400, { error: 'Invalid item' });
 	}
+	const objId = new ObjectId(itemid);
 
-	const item = await todos.findOne({ id: cleanId });
+	const item = await todos.findOne({ _id: objId });
 	if (!item) {
 		return fail(404, { error: 'Item not found' });
 	}
@@ -83,7 +113,7 @@ export async function buyItem(userid: string, itemid: string) {
 
 	const nextPurchased = !item.purchased;
 	await todos.updateOne(
-		{ id: cleanId, userid },
+		{ _id: objId, userid },
 		{ $set: { purchased: nextPurchased } }
 	);
 
@@ -95,12 +125,12 @@ export async function deleteItem(userid: string, itemid: string) {
 		redirect(303, '/');
 	}
 
-	const cleanId = typeof itemid === 'string' ? itemid.trim() : '';
-	if (!cleanId) {
+	if (!ObjectId.isValid(itemid)) {
 		return fail(400, { error: 'Invalid item' });
 	}
+	const objId = new ObjectId(itemid);
 
-	const item = await todos.findOne({ id: cleanId });
+	const item = await todos.findOne({ _id: objId });
 	if (!item) {
 		return fail(404, { error: 'Item not found' });
 	}
@@ -108,6 +138,7 @@ export async function deleteItem(userid: string, itemid: string) {
 		return fail(403, { error: 'Unauthorized' });
 	}
 
-	await todos.deleteOne({ id: cleanId, userid });
+	await todos.deleteOne({ _id: objId, userid });
 	return { deleted: true };
 }
+
