@@ -31,7 +31,7 @@ export async function getItems(
 	}
 
 	const query: Record<string, unknown> = { userid };
-	if (category && category.trim() && category !== 'All') {
+	if (category && category.trim() && category !== 'General') {
 		query.category = category.trim();
 	}
 

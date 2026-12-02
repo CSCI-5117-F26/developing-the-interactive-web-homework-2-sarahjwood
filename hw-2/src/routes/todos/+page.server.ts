@@ -18,6 +18,7 @@ export const actions = {
 		}
 
 		const data = await request.formData();
+		// needed to add one million error checks to avoid red squiggles of doom 
 		const rawDescription = data.get('description');
 		const description = typeof rawDescription === 'string' ? rawDescription : '';
 
@@ -40,7 +41,8 @@ export const actions = {
 		}
 
 		const data = await request.formData();
-		const id = data.get('id');
+		const rawId = data.get('id');
+		const id = typeof rawId === 'string' ? rawId : '';
 
 		await database.buyItem(locals.user.id, id);
 	}
