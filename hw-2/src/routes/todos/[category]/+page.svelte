@@ -1,6 +1,8 @@
 <script lang="ts">
     import { page } from '$app/state';
     import { enhance } from '$app/forms';
+    import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
     let { form } = $props();
     const category = $derived(page.params.category);
@@ -41,4 +43,5 @@
             </li>
         {/each}
     </ul>
+	<button type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>

@@ -1,6 +1,8 @@
 <script>
 	import { enhance } from '$app/forms';
     import { page } from '$app/state';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
     const category = $derived(page.params.category);
 </script>
@@ -30,4 +32,5 @@
 			{/if}
 		{/each}
 	</ul>
+	<button type="button" onclick={() => goto(resolve('/done'))}>Purchased Items</button>
 </div>

@@ -173,7 +173,8 @@ export async function deleteItem(userid: string, itemid: string) {
 export async function editItem(
 	userid: string,
 	itemid: string,
-	description: string
+	description: string,
+	category?: string
 ) {
 	if (!userid) {
 		redirect(303, '/');
@@ -207,12 +208,25 @@ export async function editItem(
 		return fail(422, { error: 'items must be unique', description: trimmed });
 	}
 
+	const nextCategory =
+		typeof category === 'string' && category.trim()
+			? category.trim()
+			: String(item.category ?? 'General');
+
+	if (nextCategory !== 'General') {
+		await categories.updateOne(
+			{ userid, name: nextCategory },
+			{ $setOnInsert: { userid, name: nextCategory, createdAt: Date.now() } },
+			{ upsert: true }
+		);
+	}
+
 	await todos.updateOne(
 		{ _id: objId, userid },
-		{ $set: { description: trimmed } }
+		{ $set: { description: trimmed, category: nextCategory } }
 	);
 
-	return { saved: true, description: trimmed };
+	return { saved: true, description: trimmed, category: nextCategory };
 }
 
 export async function getCategories(userid: string): Promise<string[]> {

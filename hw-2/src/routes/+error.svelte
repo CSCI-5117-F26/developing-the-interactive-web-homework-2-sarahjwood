@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 </script>
 
@@ -8,5 +9,5 @@
 	<h1>{page.status} — An error? Inconceivable!</h1>
 	<p>You keep using that word, I do not think it means what you think it means.</p>
 
-	<a href={resolve('/todos')}>Back to Todos</a>
+	<button type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </main>

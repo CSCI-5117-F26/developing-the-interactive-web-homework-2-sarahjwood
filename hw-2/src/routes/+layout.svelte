@@ -13,8 +13,8 @@
 
 {#if data.user}
 	<nav>
-		<a href={resolve('/todos')}>Todos</a> |
-		<a href={resolve('/done')}>Completed</a> |
+		<a href={resolve('/todos')}>Lists</a> |
+		<a href={resolve('/done')}>Purchased</a> |
 		<Logout></Logout>
 	</nav>
 {/if}

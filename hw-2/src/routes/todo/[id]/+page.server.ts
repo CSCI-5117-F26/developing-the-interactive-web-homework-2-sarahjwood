@@ -4,7 +4,8 @@ import {
 	buyItem,
 	editItem,
 	getItem,
-	getUserId
+	getUserId, 
+	getCategories
 } from '#lib/server/database.ts';
 
 export const load: PageServerLoad = async ({ params, request }) => {
@@ -13,12 +14,16 @@ export const load: PageServerLoad = async ({ params, request }) => {
 		redirect(303, '/');
 	}
 
-	const item = await getItem(userId, params.id);
+	const [item, categories] = await Promise.all([
+		getItem(userId, params.id),
+		getCategories(userId)
+	]);
+
 	if (!item) {
 		error(404, 'Item not found');
 	}
 
-	return { item };
+	return { item, categories };
 };
 
 export const actions: Actions = {
@@ -30,8 +35,11 @@ export const actions: Actions = {
 
 		const formData = await request.formData();
 		const description = String(formData.get('description') ?? '');
+		const rawCategory = formData.get('category');
+		const category =
+			typeof rawCategory === 'string' && rawCategory.trim() ? rawCategory.trim() : '';
 
-		return await editItem(userId, params.id, description);
+		return await editItem(userId, params.id, description, category);
 	},
 
 	done: async ({ params, request }) => {
