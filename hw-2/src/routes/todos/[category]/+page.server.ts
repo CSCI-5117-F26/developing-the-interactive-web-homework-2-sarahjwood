@@ -35,7 +35,12 @@ export const actions: Actions = {
 
 		const category = params.category?.trim() || 'General';
 
-		return await createItem(userId, description, category);
+		const result = await createItem(userId, description, category);
+		if (result && typeof result === 'object' && 'status' in result) {
+			return result;
+		}
+
+		return { created: true };
 	},
 
 	toggle: async ({ request }) => {

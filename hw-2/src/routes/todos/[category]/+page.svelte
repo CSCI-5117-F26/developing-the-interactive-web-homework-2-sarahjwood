@@ -1,6 +1,8 @@
 <script lang="ts">
     import { page } from '$app/state';
+    import { enhance } from '$app/forms';
 
+    let { form } = $props();
     const category = $derived(page.params.category);
 </script>
 

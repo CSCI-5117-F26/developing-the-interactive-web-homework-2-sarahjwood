@@ -11,6 +11,7 @@
 </script>
 
 <div>
+	<!-- Old version: theoretically name and sign out shoult never-->
 	{#if $session.data}
 		<div>
 			<p>{$session.data.user.name}</p>

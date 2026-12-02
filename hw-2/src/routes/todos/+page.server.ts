@@ -6,8 +6,14 @@ export async function load({ locals }) {
 		redirect(303, '/');
 	}
 
+	const [items, categories] = await Promise.all([
+		database.getItems(locals.user.id),
+		database.getCategories(locals.user.id)
+	]);
+
 	return {
-		items: await database.getItems(locals.user.id)
+		items,
+		categories
 	};
 }
 
@@ -45,5 +51,34 @@ export const actions = {
 		const id = typeof rawId === 'string' ? rawId : '';
 
 		await database.buyItem(locals.user.id, id);
+	},
+
+	createCategory: async ({ request, locals }) => {
+		if (!locals.user) {
+			redirect(303, '/');
+		}
+	
+		const data = await request.formData();
+		const rawCategory = data.get('category');
+		const category = typeof rawCategory === 'string' ? rawCategory : '';
+	
+		return await database.createCategory(locals.user.id, category);
+	},
+
+	deleteCategory: async ({ request, locals }) => {
+		if (!locals.user) {
+			redirect(303, '/');
+		}
+
+		const data = await request.formData();
+		const rawCategory = data.get('category');
+		const category = typeof rawCategory === 'string' ? rawCategory : '';
+
+		const result = await database.deleteCategory(locals.user.id, category);
+		if (result && typeof result === 'object' && 'status' in result) {
+			return result;
+		}
+
+		return { deleted: true };
 	}
 };

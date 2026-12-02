@@ -4,9 +4,11 @@ import { auth } from '#lib/auth.server.ts';
 import { ObjectId } from 'mongodb';
 
 const todos = db.collection('todos');
+// seperate collection for smoother deletion
+const categories = db.collection('categories');
 
 // data schema
-export interface TodoItem {
+export interface Item {
 	id: string;
 	userid: string;
 	description: string;
@@ -25,7 +27,7 @@ export async function getUserId(request: Request): Promise<string | null> {
 export async function getItems(
 	userid: string,
 	category: string | null = null
-): Promise<TodoItem[]> {
+): Promise<Item[]> {
 	if (!userid) {
 		redirect(303, '/');
 	}
@@ -46,7 +48,7 @@ export async function getItems(
 	}));
 }
 
-export async function getItem(userid: string, itemid: string): Promise<TodoItem | null> {
+export async function getItem(userid: string, itemid: string): Promise<Item | null> {
 	if (!userid) {
 		redirect(303, '/');
 	}
@@ -74,7 +76,7 @@ export async function getItem(userid: string, itemid: string): Promise<TodoItem 
 export async function createItem(
 	userid: string,
 	description: string,
-	category: string = 'General'
+	rawCategory: string
 ) {
 	if (!userid) {
 		redirect(303, '/');
@@ -91,13 +93,21 @@ export async function createItem(
 		return fail(422, { error: 'items must be unique', description: trimmed });
 	}
 
-	const normalizedCategory =
-		typeof category === 'string' && category.trim() ? category.trim() : 'General';
+	const category =
+		typeof rawCategory === 'string' && rawCategory.trim() ? rawCategory.trim() : 'General';
+
+	if (category !== 'General') {
+		await categories.updateOne(
+			{ userid, name: category },
+			{ $setOnInsert: { userid, name: category, createdAt: Date.now() } },
+			{ upsert: true }
+		);
+	}
 
 	const doc = {
 		userid,
 		description: trimmed,
-		category: normalizedCategory,
+		category: category,
 		purchased: false,
 		createdAt: Date.now()
 	};
@@ -106,7 +116,6 @@ export async function createItem(
 	return {
 		item: {
 			...doc,
-			_id: result.insertedId,
 			id: result.insertedId.toString()
 		}
 	};
@@ -204,4 +213,60 @@ export async function editItem(
 	);
 
 	return { saved: true, description: trimmed };
+}
+
+export async function getCategories(userid: string): Promise<string[]> {
+	if (!userid) {
+		redirect(303, '/');
+	}
+
+	const [categoryDocs, todoCategories] = await Promise.all([
+		categories.find({ userid }).toArray(),
+		todos.distinct('category', { userid })
+	]);
+
+	const names = [
+		...categoryDocs.map((doc) => String(doc.name ?? '').trim()),
+		...todoCategories.map((cat) => String(cat ?? '').trim())
+	].filter(Boolean);
+
+	const all = ['General', ...names];
+	return [...new Set(all)];
+}
+
+export async function createCategory(userid: string, category: string) {
+	if (!userid) {
+		redirect(303, '/');
+	}
+
+	const trimmed = typeof category === 'string' ? category.trim() : '';
+	if (!trimmed) {
+		return fail(400, { error: 'Category name cannot be empty' });
+	}
+
+	if (trimmed !== 'General') {
+		await categories.updateOne(
+			{ userid, name: trimmed },
+			{ $setOnInsert: { userid, name: trimmed, createdAt: Date.now() } },
+			{ upsert: true }
+		);
+	}
+
+	return { created: true, category: trimmed };
+}
+
+export async function deleteCategory(userid: string, category: string) {
+	if (!userid) {
+		redirect(303, '/');
+	}
+
+	const trimmed = typeof category === 'string' ? category.trim() : '';
+	if (!trimmed || trimmed === 'General') {
+		return fail(400, { error: 'this is in fact the default' });
+	}
+
+	await categories.deleteOne({ userid, name: trimmed });
+	await todos.updateMany({ userid, category: trimmed }, { $set: { category: 'General' } });
+
+	return { deleted: true, category: trimmed };
 }

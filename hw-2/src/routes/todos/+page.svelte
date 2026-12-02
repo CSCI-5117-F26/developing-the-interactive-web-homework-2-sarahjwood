@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 
 	let { data, form } = $props();
+	const categoryOptions = $derived([...new Set(['General', ...(data.categories ?? [])])]);
 </script>
 
 <div class="centered">
@@ -10,6 +11,33 @@
 	{#if form?.error}
 		<p class="error">{form.error}</p>
 	{/if}
+
+	<nav class="categories" aria-label="Categories">
+		{#each data.categories as category (category)}
+			{#if category !== 'General'}
+				<div class="category-list">
+					<a href={`/todos/${category}`}>{category}</a>
+					{#if category !== 'General'}
+						<form method="POST" action="?/deleteCategory" use:enhance class="inline-form">
+							<input type="hidden" name="category" value={category} />
+							<button type="submit" aria-label={`Delete ${category} category`}>×</button>
+						</form>
+					{/if}
+				</div>
+			{/if}
+		{/each}
+	</nav>
+
+	<form method="POST" action="?/createCategory" use:enhance class="category-form">
+		<label for="category">New category:</label>
+		<input
+			id="category"
+			name="category"
+			autocomplete="off"
+			required
+		/>
+		<button type="submit">Add Category</button>
+	</form>
 
 	<form method="POST" action="?/create" use:enhance>
 		<label for="description">Add an item:</label>
@@ -21,6 +49,11 @@
 				autocomplete="off"
 				required
 			/>
+			<select name="category" aria-label="Category">
+				{#each categoryOptions as option (option)}
+					<option value={option}>{option}</option>
+				{/each}
+			</select>
 			<button class="add-btn" type="submit">Add</button>
 		</div>
 	</form>
