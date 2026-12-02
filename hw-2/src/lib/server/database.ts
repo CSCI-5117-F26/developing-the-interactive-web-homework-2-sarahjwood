@@ -5,6 +5,16 @@ import { ObjectId } from 'mongodb';
 
 const todos = db.collection('todos');
 
+// data schema
+export interface TodoItem {
+	id: string;
+	userid: string;
+	description: string;
+	category: string;
+	purchased: boolean;
+	createdAt: number;
+}
+
 export async function getUserId(request: Request): Promise<string | null> {
 	const session = await auth.api.getSession({
 		headers: request.headers
@@ -12,7 +22,10 @@ export async function getUserId(request: Request): Promise<string | null> {
 	return session?.user?.id ?? null;
 }
 
-export async function getItems(userid: string, category: string | null = null) {
+export async function getItems(
+	userid: string,
+	category: string | null = null
+): Promise<TodoItem[]> {
 	if (!userid) {
 		redirect(303, '/');
 	}
@@ -23,19 +36,23 @@ export async function getItems(userid: string, category: string | null = null) {
 	}
 
 	const docs = await todos.find(query).sort({ createdAt: -1 }).toArray();
-	return docs.map(({ _id, ...rest }) => ({
-		...rest,
-		id: _id.toString()
+	return docs.map((doc) => ({
+		id: doc._id.toString(),
+		userid: String(doc.userid ?? userid),
+		description: String(doc.description ?? ''),
+		category: String(doc.category ?? 'General'),
+		purchased: Boolean(doc.purchased),
+		createdAt: Number(doc.createdAt ?? 0)
 	}));
 }
 
-export async function getItem(userid: string, itemid: string) {
+export async function getItem(userid: string, itemid: string): Promise<TodoItem | null> {
 	if (!userid) {
 		redirect(303, '/');
 	}
 
 	if (!ObjectId.isValid(itemid)) {
-		return fail(400, { error: 'Invalid item' });
+		return null;
 	}
 	const objId = new ObjectId(itemid);
 
@@ -44,13 +61,15 @@ export async function getItem(userid: string, itemid: string) {
 		return null;
 	}
 
-	const { _id, ...rest } = item;
 	return {
-		...rest,
-		id: _id.toString()
+		id: item._id.toString(),
+		userid: String(item.userid ?? userid),
+		description: String(item.description ?? ''),
+		category: String(item.category ?? 'General'),
+		purchased: Boolean(item.purchased),
+		createdAt: Number(item.createdAt ?? 0)
 	};
 }
-
 
 export async function createItem(
 	userid: string,
@@ -73,7 +92,7 @@ export async function createItem(
 	}
 
 	const normalizedCategory =
-	typeof category === 'string' && category.trim() ? category.trim() : 'General';
+		typeof category === 'string' && category.trim() ? category.trim() : 'General';
 
 	const doc = {
 		userid,
@@ -141,4 +160,3 @@ export async function deleteItem(userid: string, itemid: string) {
 	await todos.deleteOne({ _id: objId, userid });
 	return { deleted: true };
 }
-

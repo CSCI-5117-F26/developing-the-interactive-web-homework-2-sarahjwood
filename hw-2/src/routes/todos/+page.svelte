@@ -1,6 +1,5 @@
 <script>
 	import { enhance } from '$app/forms';
-	import { resolve } from '$app/paths';
 
 	let { data, form } = $props();
 </script>
@@ -31,7 +30,7 @@
 			<li>
 				<form method="POST" action="?/toggle" use:enhance class="item-form">
 					<input type="hidden" name="id" value={item.id} />
-					<a href={resolve('/todo/[id]', { id: item.id })} class="item-summary">
+					<a href={`/todo/${item.id}`} class="item-summary">
 						{item.description}
 					</a>
 					<button aria-label="purchased">Purchased</button>
