@@ -11,11 +11,11 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-<https://TODO.com/>
+<[https://TODO.com/](https://developing-the-interactive-web-home-flame.vercel.app/)>
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
+* I started the challenge task: yes!
 * I completed the challenge task: [yes/no]
 
 
