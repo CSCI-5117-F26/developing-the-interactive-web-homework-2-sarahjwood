@@ -26,7 +26,7 @@
 	</form>
 
 	<ul class="items">
-		{#each [...data.items].reverse() as item (item.id)}
+		{#each [...data.items].filter((item) => !item.purchased).reverse() as item (item.id)}
 			<li>
 				<form method="POST" action="?/toggle" use:enhance class="item-form">
 					<input type="hidden" name="id" value={item.id} />

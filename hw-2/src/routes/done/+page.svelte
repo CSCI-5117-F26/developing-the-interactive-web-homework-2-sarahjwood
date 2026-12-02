@@ -11,10 +11,19 @@
 		{#each [...data.items].reverse() as item (item.id)}
 			{#if item.purchased}
 				<li>
-					<form method="POST" action="?/delete" use:enhance class="item-form">
-						<input type="hidden" name="id" value={item.id} />
+					<div class="item-row">
 						<span>{item.description}</span>
-					</form>
+						<div class="actions">
+							<form method="POST" action="?/toggle" use:enhance class="item-form">
+								<input type="hidden" name="id" value={item.id} />
+								<button type="submit" aria-label="undo">Undo</button>
+							</form>
+							<form method="POST" action="?/delete" use:enhance class="item-form">
+								<input type="hidden" name="id" value={item.id} />
+								<button type="submit" aria-label="delete">Delete</button>
+							</form>
+						</div>
+					</div>
 				</li>
 			{/if}
 		{/each}

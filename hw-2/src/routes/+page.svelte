@@ -3,9 +3,9 @@
 	import { authClient } from '#lib/auth.client.ts';
 	import { resolve } from '$app/paths';
 
-	async function handleSSO() {
+	async function handleGitHubLogin() {
 		await authClient.signIn.social({
-			provider: 'google',
+			provider: 'github',
 			callbackURL: '/todos'
 		});
 	}
@@ -14,6 +14,6 @@
 <div id="home">
 	<h1>Christmas List 🎄</h1>
 	<p>Login to view your lists!</p>
-	<Button onclick={handleSSO}>Login with Google</Button>
+	<Button onclick={handleGitHubLogin}>Login with GitHub</Button>
 	<p>Or <a href={resolve('/account')}>sign in with email</a></p>
 </div>
