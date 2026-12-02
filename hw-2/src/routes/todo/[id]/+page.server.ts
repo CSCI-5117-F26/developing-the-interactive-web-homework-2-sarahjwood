@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ params, request }) => {
 
 	const item = await getItem(userId, params.id);
 	if (!item) {
-		error(404, 'To-do item not found');
+		error(404, 'Item not found');
 	}
 
 	return { item };
