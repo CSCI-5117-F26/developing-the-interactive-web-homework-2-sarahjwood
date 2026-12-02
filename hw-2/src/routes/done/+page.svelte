@@ -2,10 +2,19 @@
 	import { enhance } from '$app/forms';
 
 	let { data } = $props();
+	const categories = $derived([...new Set(data.categories ?? [])]);
 </script>
 
 <div class="centered">
 	<h1>Purchased Items</h1>
+
+	<nav class="categories" aria-label="Purchased item categories">
+		{#each categories as category (category)}
+			{#if category !== 'General'}
+				<a href={`/done/${category}`} class="category-link">{category}</a>
+			{/if}
+		{/each}
+	</nav>
 
 	<ul class="items">
 		{#each [...data.items].reverse() as item (item.id)}

@@ -7,8 +7,14 @@ export const load: PageServerLoad = async ({ locals }) => {
 		redirect(303, '/');
 	}
 
+	const [items, categories] = await Promise.all([
+		database.getItems(locals.user.id),
+		database.getCategories(locals.user.id)
+	]);
+
 	return {
-		items: await database.getItems(locals.user.id)
+		items,
+		categories
 	};
 };
 
