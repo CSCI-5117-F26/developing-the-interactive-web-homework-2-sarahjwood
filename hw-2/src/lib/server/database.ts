@@ -160,3 +160,48 @@ export async function deleteItem(userid: string, itemid: string) {
 	await todos.deleteOne({ _id: objId, userid });
 	return { deleted: true };
 }
+
+export async function editItem(
+	userid: string,
+	itemid: string,
+	description: string
+) {
+	if (!userid) {
+		redirect(303, '/');
+	}
+
+	if (!ObjectId.isValid(itemid)) {
+		return fail(400, { error: 'Invalid item' });
+	}
+	const objId = new ObjectId(itemid);
+
+	const trimmed = typeof description === 'string' ? description.trim() : '';
+	if (!trimmed) {
+		return fail(400, { error: 'item must have a description', description });
+	}
+
+	const item = await todos.findOne({ _id: objId });
+	if (!item) {
+		return fail(404, { error: 'Item not found' });
+	}
+	if (item.userid !== userid) {
+		return fail(403, { error: 'Unauthorized' });
+	}
+
+	// double check to make sure someone doesnt update it to an existing item
+	const duplicate = await todos.findOne({
+		userid,
+		description: trimmed,
+		_id: { $ne: objId }
+	});
+	if (duplicate) {
+		return fail(422, { error: 'items must be unique', description: trimmed });
+	}
+
+	await todos.updateOne(
+		{ _id: objId, userid },
+		{ $set: { description: trimmed } }
+	);
+
+	return { saved: true, description: trimmed };
+}
