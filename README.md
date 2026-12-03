@@ -23,6 +23,4 @@ Please fill out all of the following sections to help us grade your submission:
 
 I apologize for the rather patchwork code style, I was trying to learn and adapt our lecture reference code over time so it got a little wonky, but I tried to clean it up with components at the end once I got the hang of things :). Some of the styling still looks off, but I did implement Bulma to the best of my abilities.
 
-NOTE: You can't login with GitHub if you have already created an account with the email your GitHub profile is registered under, this a better-auth restriction not mine.
-
 
