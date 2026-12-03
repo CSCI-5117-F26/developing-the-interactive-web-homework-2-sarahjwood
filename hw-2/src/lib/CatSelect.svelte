@@ -22,13 +22,17 @@
 	]);
 </script>
 
-{#if label}
-	<label for={id}>{label}</label>
-{/if}
-<div class="select">
-	<select {id} {name} aria-label={ariaLabel} bind:value>
-		{#each options as option (option)}
-			<option class="option" value={option}>{option}</option>
-		{/each}
-	</select>
+<div class="field">
+	{#if label}
+		<label class="label" for={id}>{label}</label>
+	{/if}
+	<div class="control">
+		<div class="select">
+			<select {id} {name} aria-label={ariaLabel} bind:value>
+				{#each options as option (option)}
+					<option value={option}>{option}</option>
+				{/each}
+			</select>
+		</div>
+	</div>
 </div>

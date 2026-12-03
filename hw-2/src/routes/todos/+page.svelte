@@ -16,8 +16,8 @@
 
 	<CatNav categories={data.categories} basePath="/todos" allowDelete />
 
+	<label for="category">New category:</label>
 	<form method="POST" action="?/createCategory" use:enhance class="category-form">
-		<label for="category">New category:</label>
 		<input class="input" id="category" name="category" autocomplete="off" required />
 		<button class="button" type="submit">Add Category</button>
 	</form>

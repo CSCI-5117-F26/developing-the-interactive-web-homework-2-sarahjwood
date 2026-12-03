@@ -28,7 +28,7 @@
 			<input type="checkbox" bind:checked={remember_me} />
 		</label>
 		<button
-			class="button"
+			class="button is-primary"
 			onclick={async () => {
 				const { error } = await authClient.signIn.email({
 					email,

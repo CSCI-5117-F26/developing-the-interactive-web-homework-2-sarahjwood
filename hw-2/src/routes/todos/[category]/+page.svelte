@@ -26,5 +26,5 @@
 		{/each}
 	</ul>
 
-	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Back</button>
 </div>

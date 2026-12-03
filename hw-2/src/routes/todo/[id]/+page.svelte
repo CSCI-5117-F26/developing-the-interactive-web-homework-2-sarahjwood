@@ -24,7 +24,7 @@
 	{/if}
 
 	<form method="POST" action="?/update" use:enhance class="edit-form">
-		<label for="description">Edit:</label>
+		<label for="description"><strong>Edit:</strong></label>
 		<textarea class="textarea" id="description" name="description" rows="3" required
 			bind:value={description}>{description}</textarea
 		>
@@ -48,7 +48,7 @@
 		{/if}
 	</div>
 
-	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Back</button>
 </div>
 
 <style>

@@ -4,6 +4,7 @@
 	import type { LayoutProps } from './$types';
 	import Logout from '#lib/Logout.svelte';
 	import 'bulma/css/bulma.min.css';
+	import '#lib/styles.css';
 
 	let { data, children }: LayoutProps = $props();
 </script>

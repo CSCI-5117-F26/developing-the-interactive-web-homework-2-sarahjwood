@@ -1,7 +1,4 @@
 <script>
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
-
 	import CatNav from '#lib/CatNav.svelte';
 	import PurchasedItemList from '#lib/PurchasedItemList.svelte';
 
@@ -22,6 +19,4 @@
 			<PurchasedItemList {item} showCategory />
 		{/each}
 	</ul>
-		
-	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>
