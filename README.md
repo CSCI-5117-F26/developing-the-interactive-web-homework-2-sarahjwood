@@ -16,9 +16,13 @@ Please fill out all of the following sections to help us grade your submission:
 ## Challenge Task
 
 * I started the challenge task: yes!
-* I completed the challenge task: [yes/no]
+* I completed the challenge task: yes!
 
 
 ## Any Extra Notes?
 
-Fill in this with anything else you would like us to know about your submission.
+I apologize for the rather patchwork code style, I was trying to learn and adapt our lecture reference code over time so it got a little wonky, but I tried to clean it up with components at the end once I got the hang of things :).
+
+NOTE: You can't login with GitHub if you have already created an account with the email your GitHub profile is registered under, this a better-auth restriction not mine.
+
+
