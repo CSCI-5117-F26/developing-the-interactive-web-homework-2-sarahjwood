@@ -3,15 +3,13 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
+	import CatSelect from '#lib/CatSelect.svelte';
+
 	let { data, form } = $props();
 
-	const categories = $derived([...new Set(['General', ...(data.categories ?? []), data.item.category])]);
 	// I made this thingamado bc the category update was taking a sec to render on screen when grabbing data.item.category
-	const selectedCategory = $derived(form?.category ?? data.item.category);
-	let description = $state('');
-	$effect(() => {
-		description = form?.description ?? data.item.description;
-	});
+	let selectedCategory = $derived(form?.category ?? data.item.category);
+	let description = $derived(form?.description ?? data.item.description);
 </script>
 
 <div class="centered">
@@ -27,15 +25,16 @@
 
 	<form method="POST" action="?/update" use:enhance class="edit-form">
 		<label for="description">Edit:</label>
-		<textarea id="description" name="description" rows="6" required
-			bind:value={description}>{data.item.description}</textarea
+		<textarea id="description" name="description" rows="3" required
+			bind:value={description}>{description}</textarea
 		>
-		<label for="category">Category:</label>
-		<select id="category" name="category" value={selectedCategory}>
-			{#each categories as cat (cat)}
-				<option value={cat}>{cat}</option>
-			{/each}
-		</select>
+
+		<CatSelect
+			categories={data.categories}
+			bind:value={selectedCategory}
+			label="Category:"
+		/>
+
 		<div class="actions">
 			<button type="submit">Save</button>
 		</div>

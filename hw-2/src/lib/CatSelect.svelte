@@ -1,0 +1,32 @@
+<script lang="ts">
+	interface Props {
+		categories?: string[];
+		value?: string;
+		name?: string;
+		id?: string;
+		label?: string;
+		ariaLabel?: string;
+	}
+
+	let {
+		categories = [],
+		value = $bindable('General'),
+		name = 'category',
+		id = 'category',
+		label = '',
+		ariaLabel = 'Category'
+	}: Props = $props();
+
+	const options = $derived([
+		...new Set(['General', ...categories, value].filter(Boolean))
+	]);
+</script>
+
+{#if label}
+	<label for={id}>{label}</label>
+{/if}
+<select {id} {name} aria-label={ariaLabel} bind:value>
+	{#each options as option (option)}
+		<option value={option}>{option}</option>
+	{/each}
+</select>
