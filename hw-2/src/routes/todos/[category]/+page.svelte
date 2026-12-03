@@ -11,8 +11,8 @@
 </script>
 
 <div>
-    <h1>My Christmas List 🎄</h1>
-    <h2>Category: { category }</h2>
+    <h1 class="title">My Christmas List 🎄</h1>
+    <h2 class="subtitle">Category: { category }</h2>
 
     {#if form?.error}
     <p class="error">{form.error}</p>
@@ -26,5 +26,5 @@
 		{/each}
 	</ul>
 
-	<button class="button" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>

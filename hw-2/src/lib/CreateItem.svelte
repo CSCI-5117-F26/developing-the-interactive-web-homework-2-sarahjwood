@@ -19,6 +19,7 @@
 	<label for="description">Add an item:</label>
 	<div class="add-row">
 		<input
+			class="input"
 			id="description"
 			name="description"
 			value={form?.description ?? ''}
@@ -31,3 +32,11 @@
 		<button class="button" type="submit">Add</button>
 	</div>
 </form>
+
+<style>
+.add-row {
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+}
+</style>

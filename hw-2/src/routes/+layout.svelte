@@ -13,10 +13,13 @@
 </svelte:head>
 
 {#if data.user}
-	<nav>
-		<a class="button is-link" href={resolve('/todos')}>Lists</a> |
-		<a class="button is-link" href={resolve('/done')}>Purchased</a> |
-		<Logout></Logout>
+	<nav class="navbar">
+		<a class="navbar-item" href={resolve('/todos')}>Lists 🎁</a> 
+		<a class="navbar-item" href={resolve('/done')}>Purchased 🛒</a> 
+
+		<div class="navbar-end">
+			<Logout class="navbar-item"></Logout>
+		</div>
 	</nav>
 {/if}
 <main>

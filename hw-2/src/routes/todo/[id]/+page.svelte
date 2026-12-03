@@ -13,7 +13,7 @@
 </script>
 
 <div class="centered">
-	<h1>Item Details</h1>
+	<h1 class="title">Item Details</h1>
 
 	{#if form?.error}
 		<p class="error">{form.error}</p>
@@ -25,7 +25,7 @@
 
 	<form method="POST" action="?/update" use:enhance class="edit-form">
 		<label for="description">Edit:</label>
-		<textarea class="box" id="description" name="description" rows="3" required
+		<textarea class="textarea" id="description" name="description" rows="3" required
 			bind:value={description}>{description}</textarea
 		>
 
@@ -48,7 +48,7 @@
 		{/if}
 	</div>
 
-	<button class="button" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>
 
 <style>

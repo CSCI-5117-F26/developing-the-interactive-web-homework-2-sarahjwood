@@ -11,28 +11,35 @@
 </script>
 
 <li>
-	<div class="item-row">
+	<div class="item">
 		<span>{item.description}</span>
 		{#if showCategory}
-			<span class="button is-primary">{item.category}</span>
+			<span class="tag is-medium">{item.category}</span>
 		{/if}
-		<div class="actions">
-			<form method="POST" action="?/toggle" use:enhance class="item-form">
-				<input type="hidden" name="id" value={item.id} />
-				<button type="submit" aria-label="undo" class="button">Undo</button>
-			</form>
-			<form method="POST" action="?/delete" use:enhance class="item-form">
-				<input type="hidden" name="id" value={item.id} />
-				<button type="submit" aria-label="delete" class="button">Delete</button>
-			</form>
+		<div class="block">
+			<div class="actions">
+				<form method="POST" action="?/toggle" use:enhance class="item-form">
+					<input type="hidden" name="id" value={item.id} />
+					<button type="submit" aria-label="undo" class="button is-warning">Undo</button>
+				</form>
+				<form method="POST" action="?/delete" use:enhance class="item-form">
+					<input type="hidden" name="id" value={item.id} />
+					<button type="submit" aria-label="delete" class="button is-danger">Delete</button>
+				</form>
+			</div>
 		</div>
 	</div>
 </li>
 
 <style>
+.item{
+    display: flex;
+	align-items: center;
+	gap: 0.35em;
+}
 .actions{
     display: flex;
-		align-items: center;
-		gap: 0.35em;
+	align-items: center;
+	gap: 0.35em;
 }
 </style>

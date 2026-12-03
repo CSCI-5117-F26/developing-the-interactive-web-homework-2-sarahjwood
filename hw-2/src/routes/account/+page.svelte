@@ -3,32 +3,30 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
-	const session = authClient.useSession();
-
 	let email = $state('');
 	let pass = $state('');
 	let remember_me = $state(false);
 </script>
 
 <div>
-	<!-- Old version: theoretically name and sign out shoult never-->
-	{#if $session.data}
-		<div>
-			<p>{$session.data.user.name}</p>
-			<button class="button"
-				onclick={async () => {
-					await authClient.signOut();
-					await goto(resolve('/'), { invalidateAll: true });
-				}}
-			>
-				Sign Out
-			</button>
+	<h1 class="title">Sign In</h1>
+	<div class="box">
+		<div class="field">
+			<label class="label">Email</label>
+				<input bind:value={email} class="input" placeholder="email" />
+			<div class="control">
+			</div>
 		</div>
-	{:else}
-		<h1>Sign in</h1>
-		<input bind:value={email} placeholder="email" />
-		<input bind:value={pass} placeholder="password" type="password" />
-		<input type="checkbox" bind:checked={remember_me} />
+		<div class="field">
+			<label class="label">Password</label>
+			<div class="control">
+				<input bind:value={pass} class="input" placeholder="password" type="password" />
+			</div>
+		</div>
+		<label class="remember-me">
+			<p>Remember me?</p>
+			<input type="checkbox" bind:checked={remember_me} />
+		</label>
 		<button
 			class="button"
 			onclick={async () => {
@@ -44,7 +42,19 @@
 		>
 			Log in
 		</button>
-		<p>Don't have an account? <a class="button" href={resolve('/account/register')}>Sign up</a></p>
-	{/if}
+		<div class="block">
+			<p>Don't have an account?</p>
+			<a class="button" href={resolve('/account/register')}>Sign up</a>
+		</div>
+		<button class="button is-link"ype="button" onclick={() => goto(resolve('/'))}>Back</button>
+	</div>
 </div>
+
+<style>
+.remember-me{
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+}
+</style>
       

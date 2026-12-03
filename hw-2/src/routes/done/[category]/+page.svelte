@@ -9,8 +9,8 @@
 </script>
 
 <div class="centered">
-	<h1>Purchased Items</h1>
-    <h2>Category: { category }</h2>
+	<h1 class="title">Purchased Items</h1>
+    <h2 class="subtitle">Category: { category }</h2>
 
 	<ul class="items">
 		{#each [...page.data.items].reverse() as item (item.id)}
@@ -19,5 +19,5 @@
 			{/if}
 		{/each}
 	</ul>
-	<button class="button" type="button" onclick={() => goto(resolve('/done'))}>Back</button>
+	<button class="button is-link" type="button" onclick={() => goto(resolve('/done'))}>Back</button>
 </div>

@@ -8,7 +8,7 @@
 </script>
 
 <div class="centered">
-	<h1>My Christmas List 🎄</h1>
+	<h1 class="title">{data.user?.name ? `${data.user.name}'s` : 'My'} Christmas List 🎄</h1>
 
 	{#if form?.error}
 		<p class="error">{form.error}</p>
@@ -18,7 +18,7 @@
 
 	<form method="POST" action="?/createCategory" use:enhance class="category-form">
 		<label for="category">New category:</label>
-		<input id="category" name="category" autocomplete="off" required />
+		<input class="input" id="category" name="category" autocomplete="off" required />
 		<button class="button" type="submit">Add Category</button>
 	</form>
 
@@ -30,5 +30,13 @@
 		{/each}
 	</ul>
 </div>
+
+<style>
+.category-form{
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+}
+</style>
 
 

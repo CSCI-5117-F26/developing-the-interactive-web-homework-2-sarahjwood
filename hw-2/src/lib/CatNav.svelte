@@ -24,29 +24,27 @@
 
 <nav class="field is-grouped is-grouped-multiline mb-4" aria-label={ariaLabel}>
 	{#each visibleCategories as category (category)}
-		<div class="button">
-			<a href={`${basePath}/${category}`} class="category-link">
-				{category}
-			</a>
+		<a class="button is-primary" href={`${basePath}/${category}`}>
+			{category}
 			{#if allowDelete && category !== 'General'}
-				<form method="POST" action="?/deleteCategory" use:enhance class="inline-form">
-					<input type="hidden" name="category" value={category} />
-					<button type="submit" aria-label={`Delete ${category} category`}>X</button>
-				</form>
-			{/if}
-		</div>
+			<form method="POST" action="?/deleteCategory" use:enhance class="inline-form">
+				<input type="hidden" name="category" value={category} />
+				<button class="delete" type="submit" aria-label={`Delete ${category} category`}></button>
+			</form>
+		{/if}
+		</a>
 	{/each}
 </nav>
-
-<!-- <style>
-	.categories {
+<!-- 
+<style>
+	/* .categories {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.75em;
-	}
+	} */
 
-	.category-list {
+	.category {
 		display: flex;
 		align-items: center;
 		gap: 0.35em;

@@ -9,7 +9,7 @@
 </script>
 
 <div class="centered">
-	<h1>Purchased Items</h1>
+	<h1 class="title">Purchased Items</h1>
 
 	<CatNav
 		categories={data.categories}
@@ -23,5 +23,5 @@
 		{/each}
 	</ul>
 		
-	<button class="button" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button is-link" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>

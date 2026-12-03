@@ -12,6 +12,7 @@ export async function load({ locals }) {
 	]);
 
 	return {
+		user: locals.user,
 		items,
 		categories
 	};
