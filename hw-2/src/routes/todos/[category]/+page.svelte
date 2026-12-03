@@ -2,7 +2,7 @@
     import { page } from '$app/state';
     import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-    
+
     import CreateItem from '#lib/CreateItem.svelte';
 	import ItemList from '#lib/ItemList.svelte';
 
@@ -26,5 +26,5 @@
 		{/each}
 	</ul>
 
-	<button type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>

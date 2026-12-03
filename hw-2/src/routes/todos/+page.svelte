@@ -19,7 +19,7 @@
 	<form method="POST" action="?/createCategory" use:enhance class="category-form">
 		<label for="category">New category:</label>
 		<input id="category" name="category" autocomplete="off" required />
-		<button type="submit">Add Category</button>
+		<button class="button" type="submit">Add Category</button>
 	</form>
 
 	<CreateItem {form} categories={data.categories} showCategorySelect />

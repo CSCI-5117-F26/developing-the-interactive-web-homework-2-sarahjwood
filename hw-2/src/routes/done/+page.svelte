@@ -23,5 +23,5 @@
 		{/each}
 	</ul>
 		
-	<button type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>

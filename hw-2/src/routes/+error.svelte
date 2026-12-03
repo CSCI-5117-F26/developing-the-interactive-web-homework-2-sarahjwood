@@ -9,5 +9,5 @@
 	<h1>{page.status} — An error? Inconceivable!</h1>
 	<p>You keep using that word, I do not think it means what you think it means.</p>
 
-	<button type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<button class="button" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </main>

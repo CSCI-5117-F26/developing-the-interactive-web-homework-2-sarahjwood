@@ -28,6 +28,6 @@
 		{#if showCategorySelect}
 			<CategorySelect {categories} id="item-category" />
 		{/if}
-		<button class="add-btn" type="submit">Add</button>
+		<button class="button" type="submit">Add</button>
 	</div>
 </form>

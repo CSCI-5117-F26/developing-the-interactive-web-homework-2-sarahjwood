@@ -13,6 +13,6 @@
 <div id="home">
 	<h1>Christmas List 🎄</h1>
 	<p>Login to view your lists!</p>
-	<button onclick={handleGitHubLogin}>Login with GitHub</button>
-	<p><a href={resolve('/account')}>sign in with email</a></p>
+	<button class="button"onclick={handleGitHubLogin}>Login with GitHub</button>
+	<p><a class="button" href={resolve('/account')}>sign in with email</a></p>
 </div>

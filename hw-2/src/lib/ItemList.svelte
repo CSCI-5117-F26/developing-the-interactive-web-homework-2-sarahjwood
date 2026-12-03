@@ -17,9 +17,9 @@
 			{item.description}
 		</a>
 		{#if showCategory}
-			<span class="item-category">{item.category}</span>
+			<span class="button is-primary">{item.category}</span>
 		{/if}
-		<button aria-label="purchased">Purchased</button>
+		<button class="button" aria-label="purchased">Purchase!</button>
 	</form>
 </li>
 

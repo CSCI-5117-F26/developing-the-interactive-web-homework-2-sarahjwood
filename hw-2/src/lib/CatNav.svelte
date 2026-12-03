@@ -22,9 +22,9 @@
 	);
 </script>
 
-<nav class="categories" aria-label={ariaLabel}>
+<nav class="field is-grouped is-grouped-multiline mb-4" aria-label={ariaLabel}>
 	{#each visibleCategories as category (category)}
-		<div class="category-list">
+		<div class="button">
 			<a href={`${basePath}/${category}`} class="category-link">
 				{category}
 			</a>
@@ -37,3 +37,18 @@
 		</div>
 	{/each}
 </nav>
+
+<!-- <style>
+	.categories {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75em;
+	}
+
+	.category-list {
+		display: flex;
+		align-items: center;
+		gap: 0.35em;
+	}
+</style> -->

@@ -19,5 +19,5 @@
 			{/if}
 		{/each}
 	</ul>
-	<button type="button" onclick={() => goto(resolve('/done'))}>Back</button>
+	<button class="button" type="button" onclick={() => goto(resolve('/done'))}>Back</button>
 </div>

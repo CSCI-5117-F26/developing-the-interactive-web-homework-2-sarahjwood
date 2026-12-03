@@ -22,6 +22,7 @@
 		<div>
 			<p>{$session.data.user.name}</p>
 			<button
+				class="button"
 				onclick={async () => {
 					await authClient.signOut();
 					await goto(resolve('/'), { invalidateAll: true });
@@ -37,6 +38,7 @@
 		<input bind:value={pass} placeholder="password" type="password" />
 		<input type="checkbox" bind:checked={remember_me} />
 		<button
+			class="button"
 			onclick={async () => {
 				const { error } = await authClient.signUp.email({
 					name,
@@ -51,6 +53,6 @@
 		>
 			Sign up
 		</button>
-		<p>Already have an account? <a href={resolve('/account')}>Sign in</a></p>
+		<p>Already have an account? <a class="button" href={resolve('/account')}>Sign in</a></p>
 	{/if}
 </div>

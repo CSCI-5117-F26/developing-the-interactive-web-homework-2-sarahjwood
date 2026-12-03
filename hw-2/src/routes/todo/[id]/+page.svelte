@@ -25,7 +25,7 @@
 
 	<form method="POST" action="?/update" use:enhance class="edit-form">
 		<label for="description">Edit:</label>
-		<textarea id="description" name="description" rows="3" required
+		<textarea class="box" id="description" name="description" rows="3" required
 			bind:value={description}>{description}</textarea
 		>
 
@@ -34,18 +34,27 @@
 			bind:value={selectedCategory}
 			label="Category:"
 		/>
-
-		<div class="actions">
-			<button type="submit">Save</button>
-		</div>
 	</form>
 
-	{#if !data.item.purchased}
-		<form method="POST" action="?/done" use:enhance class="done-form">
-			<button type="submit">Purchase?</button>
-		</form>
-	{:else}
-		<p>Purchased!</p>
-	{/if}
-	<button type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
+	<div class="actions">
+		<button class="button" type="submit" form="edit-form">Save</button>
+
+		{#if !data.item.purchased}
+			<form method="POST" action="?/done" use:enhance class="done-form">
+				<button class="button" type="submit">Purchase?</button>
+			</form>
+		{:else}
+			<span>Purchased!</span>
+		{/if}
+	</div>
+
+	<button class="button" type="button" onclick={() => goto(resolve('/todos'))}>Home</button>
 </div>
+
+<style>
+	.actions{
+		display: flex;
+		align-items: center;
+		gap: 0.35em;
+	}
+</style>

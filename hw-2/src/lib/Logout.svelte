@@ -9,4 +9,4 @@
 	}
 </script>
 
-<button type="button" onclick={handleLogout}>Log out</button>
+<button class="button is-link" type="button" onclick={handleLogout}>Log out</button>

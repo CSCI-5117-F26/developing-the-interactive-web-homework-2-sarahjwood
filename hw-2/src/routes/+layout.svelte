@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import type { LayoutProps } from './$types';
 	import Logout from '#lib/Logout.svelte';
+	import 'bulma/css/bulma.min.css';
 
 	let { data, children }: LayoutProps = $props();
 </script>
@@ -13,8 +14,8 @@
 
 {#if data.user}
 	<nav>
-		<a href={resolve('/todos')}>Lists</a> |
-		<a href={resolve('/done')}>Purchased</a> |
+		<a class="button is-link" href={resolve('/todos')}>Lists</a> |
+		<a class="button is-link" href={resolve('/done')}>Purchased</a> |
 		<Logout></Logout>
 	</nav>
 {/if}
