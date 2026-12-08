@@ -23,11 +23,16 @@
 		<p class="success">Saved!</p>
 	{/if}
 
-	<form method="POST" action="?/update" use:enhance class="edit-form">
+	<form id="edit-form" method="POST" action="?/update" use:enhance class="edit-form">
 		<label for="description"><strong>Edit:</strong></label>
-		<textarea class="textarea" id="description" name="description" rows="3" required
-			bind:value={description}>{description}</textarea
-		>
+		<textarea
+			class="textarea"
+			id="description"
+			name="description"
+			rows="3"
+			required
+			bind:value={description}
+		></textarea>
 
 		<CatSelect
 			categories={data.categories}
